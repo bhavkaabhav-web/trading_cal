@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Compound Interest Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-orb"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="container">
+        <header>
+            <h1>Compound Trading Calculator</h1>
+            <p>Visualize your portfolio's exponential growth</p>
+        </header>
+
+        <main>
+            <div class="calculator-card glass-panel">
+                <form id="calc-form">
+                    <div class="input-group">
+                        <label for="initial">Initial Capital (₹)</label>
+                        <input type="number" id="initial" step="0.01" value="1000" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="interest">Profit Per Trade (%)</label>
+                        <input type="number" id="interest" step="0.01" value="1" required>
+                    </div>
+
+                    <div class="input-group input-full-width">
+                        <label for="trades">Trades Per Day</label>
+                        <input type="number" id="trades" step="1" value="2" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="endDate">End Date</label>
+                        <input type="date" id="endDate" required>
+                    </div>
+
+                    <div class="input-group input-full-width toggle-wrapper">
+                        <label class="toggle">
+                            <input type="checkbox" id="include-weekends" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span class="toggle-label">Include Weekends (Trade on Sat/Sun)</span>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Calculate Growth</button>
+                </form>
+            </div>
+
+            <div id="results" class="results-card glass-panel hidden">
+                <div class="summary-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Final Balance</span>
+                        <h2 class="stat-value highlight" id="res-final">₹0.00</h2>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Total Profit</span>
+                        <h2 class="stat-value" id="res-profit">₹0.00</h2>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Total ROI</span>
+                        <h2 class="stat-value" id="res-roi">0%</h2>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <div class="view-toggle" style="display: flex; gap: 1rem; background: rgba(15, 23, 42, 0.4); padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--glass-border);">
+                        <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 500;">
+                            <input type="radio" name="view-type" value="daily" checked style="width: auto; padding: 0;"> Daily View
+                        </label>
+                        <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 500;">
+                            <input type="radio" name="view-type" value="weekly" style="width: auto; padding: 0;"> Weekly View
+                        </label>
+                        <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 500;">
+                            <input type="radio" name="view-type" value="monthly" style="width: auto; padding: 0;"> Monthly View
+                        </label>
+                    </div>
+                    <button id="download-pdf" type="button" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 0; width: auto;">Download Table as PDF</button>
+                </div>
+                <div class="table-container">
+                    <table id="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Trades Done</th>
+                                <th>Starting Prop</th>
+                                <th>Day's Profit</th>
+                                <th>End Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Generated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
